@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SafeLink - Phishing Detector</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2ff;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            margin: auto;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h1 {
+            color: blue;
+        }
+
+        input {
+            padding: 12px;
+            width: 90%;
+            margin: 15px 0;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>SafeLink</h1>
+    <h3>Phishing URL Detector</h3>
+
+    <p>Enter a website URL:</p>
+
+    <input type="text" id="url"
+    placeholder="Enter website link">
+
+    <br>
+
+    <button onclick="checkURL()">Check URL</button>
+
+    <p id="result"></p>
+
+</div>
+
+<script>
+
+function checkURL() {
+
+    let url = document.getElementById("url").value;
+
+    let result = document.getElementById("result");
+
+    if (url == "") {
+        result.innerHTML = "Please enter a URL";
+        result.style.color = "orange";
+        return;
+    }
+
+    let suspicious = [
+        "login-verify",
+        "free-gift",
+        "secure-update",
+        "account-verify",
+        "password-reset"
+    ];
+
+    let isSuspicious = suspicious.some(word =>
+        url.toLowerCase().includes(word)
+    );
+
+    if (isSuspicious || !url.startsWith("https://")) {
+        result.innerHTML = "Warning! Suspicious URL";
+        result.style.color = "red";
+    } else {
+        result.innerHTML = "No basic warning detected";
+        result.style.color = "green";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
